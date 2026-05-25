@@ -1,0 +1,1358 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Boldonse&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ancizar+Serif:ital,wght@0,300..900;1,300..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ancizar+Serif:ital,wght@0,300..900;1,300..900&family=Oswald:wght@200..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ancizar+Serif:ital,wght@0,300..900;1,300..900&display=swap');
+
+:root {
+  --primary: #000000;
+  --secondary: #000000;
+  --accent: #3b2000;
+  --text: #f1f1f1;
+  --bg-light: #1c1c2e;
+}
+
+
+/* Reset geral */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: none; /* remove qualquer borda */
+}
+
+/* Rolagem suave */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Corpo principal */
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--primary, #000); /* usa preto se a variável não existir */
+  color: var(--text, #fff);         /* texto branco como padrão */
+  line-height: 1.6;
+  overflow-x: hidden;               /* evita rolagem lateral */
+}
+
+/* Área principal do site */
+main {
+  background-color: #000;      /* fundo preto pra combinar com o tema */
+  color: #fff;                 /* texto branco */
+  width: 100%;                 /* ocupa toda a largura */
+  min-height: 100vh;           /* ocupa pelo menos a altura da tela */
+  display: flex;
+  flex-direction: column;      /* organiza seções uma embaixo da outra */
+  align-items: center;         /* ce*/
+}
+
+
+/* HEADER */
+header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  padding: 20px 50px;
+  transition: background 0.3s ease;
+}
+
+main {
+  background-color: #000;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo img {
+  height: 80px;
+  /* Um pouco menor para não pesar */
+  display: block;
+  margin-top: -10px;
+  filter: drop-shadow(0 0 12px rgb(0, 0, 0));
+  /* Intensifica o brilho */
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+  /* Leve zoom ao passar o mouse */
+  filter: drop-shadow(0 0 12px rgb(0, 0, 0));
+  /* Intensifica o brilho */
+}
+
+
+
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--accent);
+  transition: 0.4s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a.active {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+}
+
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to right, var(--secondary), var(--primary));
+  padding: 40px;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 30px;
+  margin-bottom: 20px;
+  color: #ffffff;
+  font-family: "Ancizar Serif", serif;
+
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0.9;
+}
+
+.btn {
+  padding: 12px 30px;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+  box-shadow: 0 0 10px #d6d6d650;
+}
+
+.btn:hover {
+  background: white;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px white;
+}
+
+/* SECTION BASE */
+.section {
+  padding: 100px 20px;
+  text-align: center;
+
+}
+
+
+.section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: #ffffff;
+  padding-top: 200px;
+
+
+}
+
+/* CARDS */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 30px;
+  width: 250px;
+  font-size: 1.1rem;
+  backdrop-filter: blur(12px);
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* FAQ */
+.faq-item {
+  margin: 20px auto;
+  max-width: 600px;
+  text-align: left;
+}
+
+.faq-question {
+  background: none;
+  color: white;
+  font-weight: bold;
+  border: none;
+  padding: 15px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  transition: 0.3s;
+}
+
+.faq-answer {
+  display: none;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 3px solid var(--accent);
+  margin-top: 5px;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* FORMULÁRIO DE CONTATO */
+.contact-form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #2c2c3d;
+  color: white;
+  resize: none;
+  font-size: 1rem;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #aaa;
+}
+
+.contact-form button {
+  background: var(--accent);
+  color: #000;
+  padding: 15px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 10px #00c9ff50;
+}
+
+.contact-form button:hover {
+  background: #00a3cc;
+  transform: scale(1.02);
+}
+
+/* FOOTER */
+footer {
+  padding: 20px;
+  background: #111;
+  text-align: center;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+/* ANIMAÇÃO */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+body {
+  background-color: #000;
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%
+  }
+
+  50% {
+    background-position: 100% 50%
+  }
+
+  100% {
+    background-position: 0% 50%
+  }
+}
+
+
+.footer {
+  background: #222;
+  /* Cor de fundo escura */
+  color: #e0e0e0;
+  /* Texto mais suave */
+  padding: 60px 20px;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-col {
+  flex: 1 1 250px;
+  margin-bottom: 30px;
+}
+
+.footer-col h3,
+.footer-col h4 {
+  color: #ffffff;
+  /* Cor de destaque */
+  margin-bottom: 15px;
+}
+
+.footer-col p {
+  margin-bottom: 10px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: #ccc;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #00c9ff;
+  /* Cor de hover */
+}
+
+.footer-col.social {
+  display: flex;
+  gap: 15px;
+}
+
+.footer-col.social a {
+  color: #ccc;
+  font-size: 1.3rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-col.social a:hover {
+  color: #00c9ff;
+  transform: scale(1.1);
+  /* Aumenta ligeiramente o ícone no hover */
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 15px;
+}
+
+.footer-bottom p {
+  color: #777;
+}
+
+/* Efeito de transição suave nos links */
+.footer-col ul li a {
+  transition: all 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #00c9ff;
+  text-decoration: underline;
+}
+
+
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  /* escurece a imagem para destacar o texto */
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Centraliza conteúdo */
+  height: 100vh;
+  overflow: hidden;
+}
+
+
+
+/* Remove a imagem de fundo */
+.hero {
+  background-image: none;
+}
+
+
+
+
+/* Conteúdo da hero sobre o vídeo */
+.hero-content {
+  position: relative;
+  z-index: 1;
+
+  h1 {
+    font-family: "Oswald", sans-serif;
+  }
+}
+
+.background-video {
+  position: absolute;
+  top: 0;
+  /* Volta ao topo da seção */
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Preenche o espaço mantendo proporção */
+  transform: scale(1);
+  /* Sem zoom */
+  z-index: -1;
+}
+
+#about {
+  background-size: cover;
+  /* Faz a imagem cobrir toda a área */
+  background-position: center center;
+  /* Centraliza a imagem */
+  background-attachment: fixed;
+  /* Adiciona um efeito parallax (opcional) */
+  height: 100vh;
+  /* A altura da seção será 100% da altura da tela */
+  color: white;
+  /* Define a cor do texto dentro da seção */
+  padding: 20px;
+  background-color: #000;
+
+  img {
+    width: 20%;
+    /* quanto menor o valor, menor a imagem */
+    height: auto;
+    /* mantém a proporção */
+    display: block;
+    margin-top: 400px;
+
+  }
+
+  /* Ajuste do espaço interno */
+}
+
+#services {
+  background-image: url('img/t');
+  /* Imagem de fundo */
+  background-size: cover;
+  /* Faz a imagem cobrir toda a área */
+  background-position: center center;
+  /* Centraliza a imagem */
+  background-attachment: fixed;
+  /* Adiciona um efeito parallax (opcional) */
+  height: 100vh;
+  /* A altura da seção será 100% da altura da tela */
+  color: white;
+  /* Define a cor do texto dentro da seção */
+  padding: 20px;
+
+}
+
+#faq {
+  background-size: contain;
+  background-position: right 200px;
+  background-repeat: no-repeat;
+  height: 100vh;
+  color: white;
+  padding: 20px 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  text-align: right;
+  background-color: #000;
+  position: relative; /* necessário pra posicionar a imagem dentro */
+}
+
+
+
+.onca-img {
+  position: absolute;
+  left: 0;           /* encosta na esquerda */
+  bottom: 50px;      /* ajusta pra subir/abaixar */
+  width: 600px;      /* tamanho da imagem */
+}
+
+
+
+
+
+
+
+
+
+#suggestion-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 500px;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  /* Fundo escuro com transparência */
+  padding: 25px;
+  border-radius: 12px;
+}
+
+#suggestion-form input,
+#suggestion-form textarea {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  background-color: transparent;
+  color: #fff;
+  box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.4);
+}
+
+#suggestion-form textarea {
+  min-height: 100px;
+}
+
+#suggestion-form button {
+  background-color: #362101;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#suggestion-form button:hover {
+  background-color: #362101;
+  transform: scale(1.02);
+}
+
+#faq h2 {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 48px;
+  color: #00e5ff;
+  text-align: center;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+  margin-bottom: 20px;
+
+  opacity: 0;
+  transform: translateY(-30px);
+  animation: fadeInDown 1s ease-out forwards;
+
+
+
+}
+
+/* Centralização dos cards somente dentro de .amazonia-cards */
+/* Centralização e alinhamento dos cards dentro de .amazonia-cards */
+
+#benefits {
+  background-color: #e0f7fa;
+  padding: 40px;
+  color: #333;
+  text-align: center;
+  font-family: 'Roboto', sans-serif;
+  /* Usando a fonte Roboto */
+}
+
+#benefits h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  position: relative;
+  color: #388e3c;
+  /* Cor do texto */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  animation: shine 2s infinite;
+  /* Efeito de brilho */
+}
+
+#benefits p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-top: 10px;
+  font-weight: 400;
+  max-width: 800px;
+  margin: 20px auto;
+}
+
+
+
+
+.about-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 200px 5vw 100px 5vw;
+  /* aumentei o padding-top para 250px */
+  background-color: #000;
+  /* fundo preto */
+  width: 100vw;
+  min-height: 100vh;
+  box-sizing: border-box;
+  gap: 40px;
+  color: #fff;
+  /* letras brancas */
+}
+
+.left-column {
+  flex: 1;
+  min-width: 250px;
+}
+
+.left-column h2 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin: 0;
+  line-height: 1.2;
+  color: #fff;
+  /* garante que o título fique branco */
+}
+
+.right-column {
+  flex: 2;
+  min-width: 300px;
+}
+
+.right-column p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #e2e2e2;
+  /* deixa o parágrafo branco */
+}
+
+.section-label {
+  text-transform: uppercase;
+  font-size: 0.5rem;
+  color: #adadad;
+  /* um cinza claro para o rótulo */
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  display: block;
+  font-family: "Oswald", sans-serif;
+}
+
+#titulo-animais {
+  color: white;
+  transition: color 0.5s ease;
+  cursor: pointer;
+  /* indica que é clicável */
+}
+
+.underline-bar {
+  width: 80px;
+  /* largura do retângulo */
+  height: 6px;
+  /* altura */
+  background-color: #8B4513;
+  /* marrom escuro */
+  margin-top: 12px;
+  /* espaço entre o título e a barra */
+  border-radius: 4px;
+  /* cantos arredondados */
+  transition: width 0.3s ease;
+  /* animação opcional ao passar o mouse */
+}
+
+.underline-bar:hover {
+  width: 90px;
+  /* aumenta o tamanho no hover para efeito moderno */
+}
+
+#titulo-animais {
+  position: relative;
+  display: inline-block;
+  /* para o ::after respeitar o tamanho do texto */
+  color: #fff;
+  /* só para garantir cor branca */
+}
+
+#titulo-animais::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 6px;
+  background-color: #421d03;
+  /* marrom */
+  border-radius: 4px;
+  margin-top: 12px;
+  transition: width 0.3s ease;
+}
+
+#titulo-animais:hover::after {
+  width: 120px;
+}
+
+/* Só estilizando o título, sem mexer no body */
+h2#titulo-animais {
+  position: relative;
+  font-size: 3rem;
+  font-weight: bold;
+  margin: -17px 0 20px 0;
+  /* margem para afastar para baixo */
+  color: #fff;
+  display: inline-block;
+  cursor: default;
+  font-family: "Oswald", sans-serif;
+}
+
+h2#titulo-animais::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 6px;
+  background-color: #8B4513;
+  /* marrom */
+  border-radius: 4px;
+  margin-top: 12px;
+  transition: width 0.3s ease;
+}
+
+h2#titulo-animais:hover::after {
+  width: 120px;
+
+}
+
+/* Animação puladinha */
+.pulinho {
+  animation: pulinhoAnim 0.5s ease forwards;
+}
+
+@keyframes pulinhoAnim {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Estilização da área das estatísticas, sem mexer no body */
+.main-background {
+  background: url('img/Onçahorizontal.png');
+  background-size: 680px; /* aumenta o tamanho da imagem */
+  background-repeat: no-repeat;
+  background-color: #000;
+  background-position: left 30px; /* encosta na esquerda e 200px mais pra baixo */
+  height: 130vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+
+
+.overlay {
+  background-color: rgba(0, 0, 0, 0.6);
+  /* fundo preto translúcido */
+  padding: 40px;
+  border-radius: 10px;
+}
+
+.stats-container {
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.stat {
+  position: relative;
+  text-align: center;
+  min-width: 120px;
+}
+
+.stat img {
+  width: 50px;
+  /* Aumentado de 40px para 60px */
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.number {
+  font-size: 25px;
+  /* Aumentado de 2em para 2.5em */
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.label {
+  font-size: 1.2em;
+  /* Aumentado de 1em para 1.2em */
+}
+
+.tooltip {
+  visibility: hidden;
+  opacity: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  text-align: center;
+  padding: 8px;
+  border-radius: 6px;
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 220px;
+  /* Um pouco mais largo para comportar textos maiores */
+  font-size: 15px;
+  /* Aumentado de 14px para 15px */
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.stat:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+#portfolio {
+  position: relative;
+  background-color: #000;
+  color: white;
+  height: 100vh;
+  padding: 20px;
+  overflow: hidden;
+}
+
+#portfolio h2 {
+  color: white;
+  /* ou outra cor visível, como #f0f0f0 ou #000 */
+  font-size: 18px;
+  padding: 10px;
+}
+
+#portfolio .bg-img {
+  position: absolute;
+  top: 100px;
+  left: 65%;
+  /* aumenta para mover à direita */
+  transform: translateX(-50%);
+  width: 55%;
+  z-index: 0;
+}
+
+#portfolio .cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+#portfolio .cards {
+  display: flex;
+  justify-content: flex-start;
+  /* Alinha os cards à esquerda */
+  gap: 30px;
+  flex-wrap: wrap;
+  padding-left: 20px;
+  /* Opcional, pra dar um espacinho da borda */
+}
+
+
+#portfolio .card {
+  background: rgba(0, 0, 0, 0.1);
+  /* 60% opaco, 40% transparente */
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 300px;
+  overflow: hidden;
+  transform: scale(1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+
+#portfolio .card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+#portfolio .card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#portfolio .card h3 {
+  margin: 0;
+  padding: 15px;
+  font-size: 18px;
+  color: #333;
+}
+
+/* Animação de entrada apenas no portfólio */
+#portfolio .animated {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+#portfolio .animated:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+#portfolio .animated:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sobret {
+  text-transform: uppercase;
+  font-size: 0.5rem !important;
+  color: #adadad;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  display: block;
+  text-align: left;
+  margin-top: 90px;
+  margin-left: 18px;
+  /* adiciona margem à esquerda para deslocar à direita */
+}
+
+
+#tt {
+  font-size: 2.3rem !important;
+  font-weight: bold;
+  color: #fff;
+  font-family: "Oswald", sans-serif;
+  z-index: 1;
+  text-align: left;
+  margin-top: -25px;
+  line-height: 1.1;
+  white-space: normal;
+  /* permite quebra de linha */
+}
+
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  background-color: rgba(0, 0, 0, 0.85);
+  /* escuro com transparência */
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 8px 12px;
+  position: absolute;
+  z-index: 1;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 0.85rem;
+  width: max-content;
+  max-width: 200px;
+}
+
+.tooltip-container:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+
+
+
+.sobret {
+  display: block;
+  color: silver;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.section {
+  padding-top: 70px;
+  /* ou menos se necessário */
+}
+
+.dep {
+  display: inline-block;
+  position: relative;
+  /* necessário para top funcionar */
+  top: -80px;
+  /* sobe 80px; ajuste conforme quiser */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideInUp 0.8s ease-out forwards;
+  animation-delay: 0.3s;
+  font-family: "Oswald", sans-serif;
+}
+
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hover opcional para “pulinho” */
+.dep:hover {
+  animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+
+
+
+
+
+
+#testimonials {
+  background-color: #000;
+  background-size: 20%;
+  /* Imagem menor */
+  background-position: center 150%;
+  /* Move a imagem mais para baixo */
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  height: 100vh;
+  color: white;
+  padding: 20px;
+
+}
+
+#testimonials h2 {
+  color: white;
+  margin-top: 5px;
+  /* sobe o título */
+  margin-bottom: 60px;
+  /* espaço entre o título e os cards */
+  text-align: center;
+  font-family: "Oswald", sans-serif;
+}
+
+#testimonial-cards {
+  margin-top: -50px;
+  /* ou -30px se quiser mais para cima */
+}
+
+.card-link {
+  display: inline-block;
+  vertical-align: top;
+  margin-right: 20px;
+  text-decoration: none;
+  color: inherit;
+  margin-left: 0;
+  /* zera a margem esquerda */
+}
+
+#portfolio {
+  text-align: left;
+}
+
+/* Respansibilidade */
+
+
+
+.hero-img {
+  width: 900px;          /* imagem grande */
+  max-width: 80vw;        /* ocupa boa parte da tela */
+  height: auto;
+  object-fit: contain;
+  align-self: flex-end;
+  margin-left: -100px;    /* puxa pra esquerda */
+  margin-top: 650px;      /* <<< sobe a imagem (menor valor = mais pra cima) */
+  transition: transform 0.3s ease;
+}
+
+.hero-img:hover {
+  transform: scale(1.05);
+}
+
+/* garante espaço suficiente pra imagem */
+.section.hero {
+  height: 115vh;          /* altura da seção */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;     /* conteúdo alinhado à direita */
+  text-align: right;
+  margin-right: 120px;       /* distância da borda lateral */
+  margin-top: 480px;          /* <<< conteúdo mais para cima */
+  gap: 20px;                 /* espaçamento entre o título, texto e botão */
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;       /* centraliza verticalmente */
+  justify-content: center;   /* centraliza horizontalmente */
+  gap: 30px;                 /* espaço entre título e botão */
+  position: relative;
+  top: -40px;                /* sobe o conteúdo */
+  font-family: 'Playfair Display', serif;
+}
+
+/* Título único */
+.hero-content h1 {
+  font-size: 3.5rem;
+  margin: 0;
+  color: #fffaf0;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+  white-space: nowrap;       /* garante que fique na horizontal */
+}
+
+/* Botão */
+.hero-content .btn {
+  background-color: #311f13;  /* marrom terroso */
+  color: #fff;
+  padding: 14px 36px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.15rem;
+  transition: all 0.3s ease;
+}
+
+.hero-content .btn:hover {
+  background-color: #412c1c;  /* marrom mais claro no hover */
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+
+
+#portfolio {
+  position: relative;
+  overflow: visible; /* mude para visible temporariamente para ver a imagem, depois ajuste */
+  width: 100%;
+  min-height: 400px; /* adicione altura mínima para garantir espaço */
+}
+.avesga {
+  position: absolute;
+  top: 150px;         /* movido para baixo (ajuste o valor conforme necessário) */
+  right: 0;           /* mantém alinhado à borda direita */
+  width: 800px;
+  height: auto;
+  z-index: 0;
+  object-fit: contain;
+  pointer-events: none;
+  margin-right: 0;
+}
+
+#faq {
+  position: relative;
+  padding: 40px 20px;
+  color: white;
+  overflow: hidden; /* garante corte da imagem */
+}
+
+/* Imagem fixa somente na direita */
+#faq {
+  position: relative;
+  padding: 40px 20px;
+  color: white;
+  overflow: hidden; /* garante que a imagem não vaze para fora */
+}
+
+#faq::after {
+  content: "";
+  position: absolute;
+  right: 0;
+
+  bottom: -60px;   /* AQUI você controla o quanto ela desce */
+  /* Pode testar -40px, -80px, -120px */
+
+  width: 130%;
+  height: 100%;
+
+  background-image: url("img/Jaguatirica_Realista-Photoroom.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  pointer-events: none;
+}
+
+
+#faq * {
+  position: relative;
+  z-index: 1;
+}
+
+/*responsivo*/
+/* Telas até 1024px — notebooks menores */
+@media (max-width: 1024px) {
+  /* apenas ajustes pequenos, sem alterar seu layout original */
+}
+
+/* Telas até 768px — tablets e celulares grandes */
+@media (max-width: 768px) {
+  /* aqui você reduz tamanhos mantendo o estilo */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* Telas até 480px — celulares pequenos */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  /* textos diminuem, mas sem mudar estilo */
+  h1, h2, h3, p {
+    word-wrap: break-word;
+  }
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+
+
+
+
+
